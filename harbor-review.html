@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja" data-theme="harbor">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6efdf"><title>Harbor Workspace · 3案比較 | Storehood</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="system.css"><link rel="stylesheet" href="harbor-review.css"></head>
+<body>
+<a class="skip" href="#review">比較へ移動</a>
+<header class="rr-top"><div class="rr-wrap"><a class="brand" href="./?view=landing&amp;direction=harbor&amp;lang=ja"><span class="brand-mark" aria-hidden="true"></span><span>Storehood<small>DESIGN STUDIES / 02</small></span></a><a class="rr-return" href="./?view=landing&amp;direction=harbor&amp;lang=ja">ギャラリーへ戻る ↗</a></div></header>
+<main id="review" class="rr-wrap">
+<section class="rr-intro"><div><p class="rr-index">FIELD STUDY / 01 • HARBOR WORKSPACE</p><h1>港の店を、<br>どう見せるか。</h1><p class="rr-lead">現行Cを残し、同じ店・同じ操作で比べる2案を作りました。見た目の好みだけでなく、<strong>毎日店を運営しやすいか</strong>、<strong>またこの街に戻りたくなるか</strong>の両方を見てください。</p></div><figure><img src="assets/quay.png" alt="灯台を望むStorehoodの波止場" width="480" height="300"><figcaption>QUAY 01 / 既存の公開アート</figcaption></figure></section>
+<section aria-labelledby="open-candidates">
+<h2 id="open-candidates">4画面を比較</h2>
+<p class="rr-how">下のリンクから開き、画面上部の C / C1 / C2 で同じ画面を切り替えられます。在庫の絞り込みやHUDで選んだ行き先も、切り替え時に保ちます。サンプルへの入力はこのブラウザにのみ保存され、3案で共通です。</p>
+<div class="rr-candidates">
+<article><span class="rr-tag">C / BASELINE</span><h3>Harbor Workspace</h3><p>現行の港町。画像額、左右2列の手帳、下部ドックを基準として保全。</p><nav class="rr-links" aria-label="現行Cの画面"><a href="./?view=landing&amp;direction=harbor&amp;lang=ja">LP</a><a href="./?view=dashboard&amp;direction=harbor&amp;lang=ja">店舗手帳</a><a href="./?view=products&amp;direction=harbor&amp;lang=ja">商品管理</a><a href="./?view=hud&amp;direction=harbor&amp;lang=ja">ゲームHUD</a></nav></article>
+<article><span class="rr-tag">C1 / WORK FIRST</span><h3>Quay Counter</h3><p>店の作業台。店先の印象は入口に、店舗手帳と商品編集は一貫した作業面に。</p><nav class="rr-links" aria-label="C1の画面"><a href="./?view=landing&amp;direction=counter&amp;lang=ja">LP</a><a href="./?view=dashboard&amp;direction=counter&amp;lang=ja">店舗手帳</a><a href="./?view=products&amp;direction=counter&amp;lang=ja">商品管理</a><a href="./?view=hud&amp;direction=counter&amp;lang=ja">ゲームHUD</a></nav></article>
+<article><span class="rr-tag">C2 / PLACE FIRST</span><h3>Harbor Almanac</h3><p>港町の年鑑。題字、章番号、欄外の写真で、日々の仕事を「港の店の記録」に。</p><nav class="rr-links" aria-label="C2の画面"><a href="./?view=landing&amp;direction=almanac&amp;lang=ja">LP</a><a href="./?view=dashboard&amp;direction=almanac&amp;lang=ja">店舗手帳</a><a href="./?view=products&amp;direction=almanac&amp;lang=ja">商品管理</a><a href="./?view=hud&amp;direction=almanac&amp;lang=ja">ゲームHUD</a></nav></article>
+</div>
+<ol class="rr-checks"><li>LPから店舗手帳を開く</li><li>注文 #1041 と今日のタスクを探す</li><li>在庫切れの絞り込みと商品編集を試す</li><li>店先へ移動し、持ち物と集中タイマーを開く</li></ol>
+</section>
+<section class="rr-rules" aria-labelledby="decisions"><p class="rr-index">02 / TRANSLATION</p><h2 id="decisions">観察をどう設計に変えたか</h2>
+<div class="rr-notes"><div><h3>C1：作業の位置をそろえる</h3><dl>
+<dt>LP · Shopify</dt><dd>大きな映像・画像の面と短い見出し、塗りと枠線で分けたCTAを採用。店先画像を左の約57%に置き、文字は載せず右の帆布色に。見出しは38〜76pxのサンセリフ、説明と操作は読み物から分離。</dd>
+<dt>店舗手帳 · Linear / Basecamp</dt><dd>190pxのサイドバーは淡い色にして、選択中の行だけ濃い緑。3つの集計を1本の帯に集約。注文と売上を左、チェックリストと日誌を右へ。カードの影ではなく1pxの区切り線で読む順番を作る。</dd>
+<dt>商品管理 · Shopify Polaris</dt><dd>追加はタイトル行、検索と在庫絞り込みを表の直上に、行ごとの編集を右端に固定。値は右揃え、在庫切れは文字でも明示。編集をホバー限定にはせず常時表示。表にない新機能は比較用に作らない。</dd>
+<dt>ゲームHUD · Minami Lane / 8bitcn</dt><dd>広いシーンの右に220pxの道具欄。行き先と道具を離し、選択中の行き先だけを琥珀色と押下状態で示す。角を小さくして手触りを出し、ピクセル書体は使わない。操作ボタンは44px以上。</dd>
+</dl></div><div><h3>C2：港の記録として読む</h3><dl>
+<dt>LP · Starbucks Reserve / Square</dt><dd>館内案内の章番号、長い余白、写真の順序を取り出す。題字の組版を横罫線で挟み、下に最大478px高の港のパノラマ。既存のAlegreyaと日本語代替書体で、見出しと文章の役割を分ける。</dd>
+<dt>店舗手帳 · Starbucks Reserve / Basecamp</dt><dd>約61:39の見開き。左は今日のタスク、注文、日誌を縦読み、右は港の写真、売上、集中タイマー。砂色の欄外と細い罫線で「作業」と「振り返り」を分ける。</dd>
+<dt>商品管理 · Square / Shopify Polaris</dt><dd>左に店先と台帳の表紙、右に検索と棚の表。商品名・価格・在庫・編集は同じ列構成。狭い画面では装飾写真を外し、写真が編集を遠ざけないようにする。</dd>
+<dt>ゲームHUD · lofi.town / Spirit City</dt><dd>街を主役にして、風景の上に操作を重ねない。現在地は上部、移動と道具は下の岸壁帯。集中タイマーは必要なときだけ開く。風景もゲームの操作も増やさない。</dd>
+</dl></div></div>
+<p class="rr-opinion"><strong>まず試す順番：</strong>C2のLPを開き、そのあとC1の店舗手帳と商品管理で実際に操作するのがおすすめです。C2はStorehoodらしい入口を作りやすく、C1は一覧を繰り返し使うとき視線の移動を抑えやすい。C2の余白が仕事を遠ざけないか、C1の整理が世界観を弱めないかが判断ポイントです。</p>
+</section>
+<section aria-labelledby="sources"><p class="rr-index">03 / SOURCE NOTES</p><h2 id="sources">参考資料と観察メモ</h2>
+<p class="rr-how">arumwuの74ブランド索引と、指定コミットのVoltAgentライブラリにある134件の概要を通覧。先に用途の一致で絞り、製品画面と参考プレビューは別の証拠として扱いました。このページの寸法はStorehood側の設計値で、参考サイトの実測値ではありません。</p>
+<p class="rr-how rr-shortlist"><strong>選定基準：</strong>個人店の業務に転用できるか、場所の個性があるか、世界を主役にできるか。Oura・Claudeは紙色と文字組み、Nintendo・PlayStationは画面の演出、Airtable・Notionは整理の仕方が参考になりましたが、今回は小売の手順と場所の表現に直接つながる資料を優先しました。</p><div class="rr-sources">
+<article><h3>Shopify</h3><p>公式サイトでは画像が画面内の大きな面を占め、細めの大見出しと白の塗り／輪郭のCTAで選択肢を分ける。Polarisの製品例は同じ表面に絞り込みと一覧を置く。入口と業務で同じレイアウトを使わない。</p><a href="https://www.shopify.com/">公式サイト</a> · <a href="https://shopify.dev/docs/api/app-home/latest/patterns/compositions/index-table">製品UI例</a> · <a href="https://getdesign.md/shopify/design-md">DESIGN.md</a> · <a href="https://getdesign.md/design-md/shopify/preview">参考プレビュー</a></article>
+<article><h3>Starbucks</h3><p>Reserve東京は上部にタイトル、短い導入、細いナビ。その下は余白を挟み、章番号と店内案内へ。通常ブランドの参考プレビューは緑・クリーム・金の役割を区別し、塗りと輪郭のボタンを並べる。C2では館内写真の代わりにStorehoodの港の絵を置く。</p><a href="https://www.starbucksreserve.com/locations/tokyo/highlights">公式の館内案内</a> · <a href="https://getdesign.md/starbucks/design-md">DESIGN.md</a> · <a href="https://getdesign.md/design-md/starbucks/preview">参考プレビュー</a></article>
+<article><h3>Linear</h3><p>公式の実製品比較ではサイドバーや非選択タブを後退させ、今の作業面を強くする。見出しと表の文字はサイズ・太さを分ける。参考プレビューの黒と紫は移さず、濃緑を現在地、淡い砂色を補助面に割り当てた。</p><a href="https://linear.app/now/behind-the-latest-design-refresh">公式の製品画面・設計解説</a> · <a href="https://linear.app/docs/custom-views">操作の公式資料</a> · <a href="https://getdesign.md/linear.app/design-md">DESIGN.md</a> · <a href="https://getdesign.md/design-md/linear.app/preview">参考プレビュー</a></article>
+<article><h3>追加候補：Basecamp / Square</h3><p>Basecampはプロジェクト単位でTo-doと活動をまとめる。Storehoodでは「今日やること」を1か所に。Squareは小売の入口で大見出しと主ボタンをまとめ、間を空けて店頭の利用場面に移る。業務の読める表はPolarisを優先し、店の案内と業務の区別だけを借りた。</p><a href="https://basecamp.com/features">Basecamp公式の製品例</a> · <a href="https://squareup.com/jp/ja/point-of-sale/retail">Square公式の小売向け画面</a></article>
+<article><h3>ゲームUI</h3><p>lofi.townの街を一目で見せる入口、Minami Laneのシーン中心の画面、Spirit Cityの集中・タスクを必要時だけ使う考え方を採用。8bitcnの強い形は行き先の選択表示に限定し、業務データの読みやすさを優先。</p><a href="https://www.lofi.town/">lofi.town</a> · <a href="https://store.steampowered.com/app/2678990/Minami_Lane/">Minami Lane公式掲載画面</a> · <a href="https://mooncubegames.com/home/spirit-city-lofi-sessions-press-kit/">Spirit City公式資料</a> · <a href="https://www.8bitcn.com/">8bitcn/ui</a></article>
+</div>
+</section>
+<section class="rr-method" aria-labelledby="method"><p class="rr-index">04 / METHOD &amp; SCOPE</p><h2 id="method">使用資料と公開範囲</h2>
+<p><a href="https://github.com/arumwu/design-md-skill/tree/a2c267673ec9dc166a8b769f3dae391f8640894f">design-md-skill（a2c2676・MIT）</a>と<a href="https://github.com/VoltAgent/awesome-design-md/tree/dd50aa80080529ed23ef8e5a908e3fbd298ce625">awesome-design-md（dd50aa8・MIT）</a>は閲覧用として固定。ランタイム不要のMarkdownを読み、プレビューはブラウザで閲覧。CLIやグローバル設定は変更せず、参考元のコード、ロゴ、フォント、画像は組み込んでいません。</p>
+<p>Impeccable 4.13.1の bolder / typeset / critique の観点で手動レビュー（独立した検出器の合格ではありません）。UI/UX Pro Max（9ef93c0）は情報密度・操作優先順位、Vercel Web Interface Guidelines（434b7f9）はキーボードとラベル、表示崩れの確認に使用。追加候補の操作は既存のデモ処理とサンプルデータを利用し、Storehood本体には未適用です。</p></section>
+</main>
+<footer class="rr-wrap rr-end"><span>STOREHOOD / FOUNDER REVIEW</span><a href="./?direction=harbor&amp;view=landing&amp;lang=ja">現行Cに戻る</a></footer>
+</body></html>

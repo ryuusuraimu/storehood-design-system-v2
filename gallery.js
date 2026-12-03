@@ -4,17 +4,26 @@ const {e,button,field,dialog,icon,badge}=window.SH;
 const {seeds,directions,screens}=window.SHViews;
 const params=new URLSearchParams(location.search);
 const all=['landing','dashboard','products','avatar','hud','mobile','components','compare'];
-const dir=Object.hasOwn(directions,params.get('direction')||'')?params.get('direction'):'harbor';
 const view=all.includes(params.get('view'))?params.get('view'):'landing';
+const studyViews=['landing','dashboard','products','hud'];
+const studies={harbor:['C','Harbor Workspace'],counter:['C1','Quay Counter'],almanac:['C2','Harbor Almanac']};
+const requested=params.get('direction')||'';
+const study=studyViews.includes(view)&&['counter','almanac'].includes(requested);
+const dir=study||Object.hasOwn(directions,requested)?requested:'harbor';
 const locale=params.get('lang')==='ja'?'ja':'en';
 const tr=(en,ja)=>locale==='ja'?ja:en;
-const href=(v=view,d=dir,l=locale)=>'?'+new URLSearchParams({view:v,direction:d,lang:l});
+const href=(v=view,d=dir,l=locale)=>{
+ const target=new URLSearchParams({view:v,direction:d,lang:l});
+ if(v===view&&v==='products'){if(state.query)target.set('q',state.query);if(state.filter!=='all')target.set('stock',state.filter);}
+ if(v===view&&v==='hud'&&state.place)target.set('place','store');
+ return '?'+target;
+};
 const money=n=>new Intl.NumberFormat(locale==='ja'?'ja-JP':'en-US',{style:'currency',currency:'JPY',maximumFractionDigits:0}).format(n);
 const day=new Intl.DateTimeFormat(locale,{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(2026,11,3)));
 const key='storehood-ds2/demo/v1';
 const base={tasks:[true,true,false,false],products:seeds,look:'moss',journal:'',name:'Aoi',remaining:1500,end:0,decor:'none'};
 let stored={};try{const raw=JSON.parse(localStorage.getItem(key)||'{}');if(raw&&typeof raw==='object')stored=raw;}catch{}
-const state={...structuredClone(base),...stored,place:0,query:params.get('q')||'',filter:['instock','out'].includes(params.get('stock'))?params.get('stock'):'all',fixture:['hover','pressed','focus','disabled','loading','error','selected','empty','saved','recovery'].includes(params.get('fixture'))?params.get('fixture'):'normal',mini:'orders'};
+const state={...structuredClone(base),...stored,place:params.get('place')==='store'?1:0,query:params.get('q')||'',filter:['instock','out'].includes(params.get('stock'))?params.get('stock'):'all',fixture:['hover','pressed','focus','disabled','loading','error','selected','empty','saved','recovery'].includes(params.get('fixture'))?params.get('fixture'):'normal',mini:'orders'};
 const $=(s,root=document)=>root.querySelector(s);
 let toastTimeout, dialogTrigger, skipDirty=false, draftLook=state.look;
 function persist(){
@@ -32,6 +41,7 @@ function rememberFilter(){
  const target=new URL(location.href);
  for(const [k,v] of Object.entries({q:state.query,stock:state.filter==='all'?'':state.filter,fixture:state.fixture==='normal'?'':state.fixture})) {if(v)target.searchParams.set(k,v); else target.searchParams.delete(k);}
  try {history.replaceState(null,'',target);}catch{}
+ refreshDirectionLinks();
 }
 function renderFocus(action){
  if(action)document.querySelector(`[data-action="${CSS.escape(action)}"]`)?.focus({preventScroll:true});
@@ -44,14 +54,23 @@ function render(focus){
 function catalog(){
  const node=$('#product-results');if(node){node.innerHTML=context().productRows();$('#product-announcement').textContent=node.querySelector('.result-count')?.textContent||tr('No matching products','一致する商品がありません');}
 }
+function refreshDirectionLinks(){
+ for(const a of $('#direction-nav').querySelectorAll('[data-variation]')) a.href=href(view,a.dataset.variation);
+}
 function paintCatalogNav(){
  const nav=$('#view-nav');
- nav.innerHTML=all.map(v=>`<a href="${e(href(v))}" ${v===view?'aria-current="page"':''}>${e(context().title(v))}</a>`).join('');
- $('#direction-nav').innerHTML=Object.entries(directions).map(([k,d])=>`<a href="${e(href(view,k))}" ${dir===k?'aria-current="true"':''}><span class="letter">${d[0]}</span><span>${e(d[1])}</span></a>`).join('');
+ nav.innerHTML=all.map(v=>`<a href="${e(href(v,study&&!studyViews.includes(v)?'harbor':dir))}" ${v===view?'aria-current="page"':''}>${e(context().title(v))}</a>`).join('');
+ $('#direction-nav').innerHTML=Object.entries(studyViews.includes(view)&&!(dir==='modern'||dir==='playful')?studies:directions).map(([k,d])=>`<a data-variation="${k}" href="${e(href(view,k))}" ${dir===k?'aria-current="true"':''}><span class="letter">${d[0]}</span><span>${e(d[1])}</span></a>`).join('');
 }
-document.documentElement.lang=locale;document.documentElement.dataset.theme=dir;
+document.documentElement.lang=locale;document.documentElement.dataset.theme=study?'harbor':dir;
 $('#language').value=locale;
-$('.fixture-label').textContent=tr('Demo data · Local only','デモデータ・ローカル専用');
+const fixture=$('.fixture-label');
+fixture.textContent=tr('Demo data · Local only','デモデータ・ローカル専用');
+const compareLink=document.createElement('a');
+compareLink.className='hr-review-link';
+compareLink.href='harbor-review.html';
+compareLink.textContent=tr('C / C1 / C2 Review','C・C1・C2 比較');
+fixture.before(compareLink);
 $('.skip').textContent=tr('Skip to preview','プレビューへ移動');
 document.title=`${context().title(view)} · Storehood v2`;
 paintCatalogNav();render();
@@ -97,7 +116,7 @@ function setNoticeFromAction(k){
 }
 document.addEventListener('click',evt=>{
  const a=evt.target.closest('[data-action]'); if(!a)return;const k=a.dataset.action;
- if(k.startsWith('place:')){state.place=Number(k.at(-1));render(k);return;}
+ if(k.startsWith('place:')){state.place=Number(k.at(-1));try{history.replaceState(null,'',href());}catch{}refreshDirectionLinks();render(k);return;}
  if(k.startsWith('edit-product:')){productDialog(state.products.find(p=>p.id===k.split(':')[1]));return;}
  if(k.startsWith('mini:')){state.mini=k.split(':')[1]; const current=$('#tab-'+state.mini);for(const tab of document.querySelectorAll('[role=tab]')){tab.tabIndex=tab===current?0:-1;tab.setAttribute('aria-selected',String(tab===current));}
  const panel=$('#tab-content');panel.setAttribute('aria-labelledby',current.id);panel.textContent=state.mini==='orders'?tr('3 sample orders','サンプル注文3件'):tr('3 sample products','サンプル商品3件');current.focus();return;}

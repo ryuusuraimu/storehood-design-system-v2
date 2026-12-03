@@ -78,7 +78,8 @@ function components(){
 function compare(){
  return `<article class="screen subpage">${heading('FIELD TEST / A–C',tr('One shop. Three directions.','同じ店を、3つの方向で。'),tr('Identical sample data and tasks. Open each view to compare composition and operation.','データと作業は同じです。各画面を開き、構図と操作を比較できます。'))}<div class="comparison">${Object.entries(directions).map(([key,d])=>`<section class="compare-option" data-theme="${key}"><span class="eyebrow">${d[0]}${key==='harbor'?' / RECOMMENDED':''}</span><h2>${e(d[1])}</h2><p>${e(tr(d[2],d[3]))}</p>${['landing','dashboard','hud'].map(v=>link(title(v),url(v,key),'secondary','arrow')).join('')}</section>`).join('')}</div></article>`;
 }
-return {title,productRows,clock,dashboard,avatar,products,landing,hud,components,compare};
+const variants=window.SHHarborStudies&&['counter','almanac'].includes(dir)?window.SHHarborStudies({tr,url,dir,state,day,heading,panel,img,navigation,orderTable,checkList,stat,chart,note,clock,productRows,tcount}):{};
+return {title,productRows,clock,dashboard,avatar,products,landing,hud,components,compare,...variants};
 }
 window.SHViews=Object.freeze({screens,directions,seeds});
 })();
