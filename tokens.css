@@ -1,0 +1,108 @@
+/* Generated from tokens.json. Do not edit manually. */
+:root {
+  --sh-font-ui: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --sh-font-display: Storehood Alegreya, Georgia, "Yu Mincho", serif;
+  --sh-font-mono: ui-monospace, "SF Mono", Consolas, monospace;
+  --sh-text-ui: 1rem;
+  --sh-text-ui-small: .875rem;
+  --sh-text-caption: .75rem;
+  --sh-leading-ui: 1.55;
+  --sh-leading-display: 1.04;
+  --sh-space-1: 4px;
+  --sh-space-2: 8px;
+  --sh-space-3: 12px;
+  --sh-space-4: 16px;
+  --sh-space-5: 24px;
+  --sh-space-6: 32px;
+  --sh-space-7: 48px;
+  --sh-space-8: 64px;
+  --sh-space-9: 96px;
+  --sh-touch: 44px;
+  --sh-max: 1272px;
+  --sh-focus: #116087;
+  --sh-positive: #26543c;
+  --sh-positive-bg: #dbe9d7;
+  --sh-caution: #674014;
+  --sh-caution-bg: #f5e5c6;
+  --sh-danger: #8d2e22;
+  --sh-danger-bg: #f6dfd8;
+  --sh-info: #174b63;
+  --sh-info-bg: #dcebf0;
+  --sh-duration-press: 110ms;
+  --sh-duration-feedback: 180ms;
+  --sh-duration-sheet: 220ms;
+  --sh-ease: cubic-bezier(.22,.72,.24,1);
+  --sh-grid: 12;
+  --sh-selection: #cfe1ce;
+  --sh-hero-size: clamp(3.2rem,6.1vw,5.65rem);
+  --sh-radius-form: 4px;
+  --sh-gap-touch: 8px;
+  --sh-bg: #f6efdf;
+  --sh-surface: #fffaf0;
+  --sh-ink: #1d342c;
+  --sh-muted: #4c6056;
+  --sh-line: #c9bda4;
+  --sh-control-line: #85765b;
+  --sh-quiet: #eee3cb;
+  --sh-primary: #234937;
+  --sh-on-primary: #fffaf0;
+  --sh-rail: #193b33;
+  --sh-on-rail: #fff5df;
+  --sh-accent: #b77741;
+  --sh-radius: 4px;
+  --sh-shadow: 0 4px 9px #483c2e20;
+}
+[data-theme="modern"] {
+  --sh-bg: #f1f4f6;
+  --sh-surface: #ffffff;
+  --sh-ink: #17232e;
+  --sh-muted: #4c5e6c;
+  --sh-line: #c9d3dc;
+  --sh-control-line: #65798a;
+  --sh-quiet: #e8eef2;
+  --sh-primary: #163f5c;
+  --sh-on-primary: #ffffff;
+  --sh-rail: #142e42;
+  --sh-on-rail: #f5f8fb;
+  --sh-accent: #486e88;
+  --sh-radius: 9px;
+  --sh-shadow: 0 3px 12px #17232e13;
+  --sh-font-display: system-ui, sans-serif;
+}
+[data-theme="playful"] {
+  --sh-bg: #e9e8fa;
+  --sh-surface: #fffdf4;
+  --sh-ink: #29274a;
+  --sh-muted: #54506c;
+  --sh-line: #8b87aa;
+  --sh-control-line: #575079;
+  --sh-quiet: #eae5ff;
+  --sh-primary: #493662;
+  --sh-on-primary: #fffdf4;
+  --sh-rail: #302446;
+  --sh-on-rail: #fff9ef;
+  --sh-accent: #7658a7;
+  --sh-radius: 0px;
+  --sh-shadow: 3px 3px 0 #29274a;
+  --sh-font-display: ui-monospace, monospace;
+}
+[data-theme="harbor"] {
+  --sh-bg: #f6efdf;
+  --sh-surface: #fffaf0;
+  --sh-ink: #1d342c;
+  --sh-muted: #4c6056;
+  --sh-line: #c9bda4;
+  --sh-control-line: #85765b;
+  --sh-quiet: #eee3cb;
+  --sh-primary: #234937;
+  --sh-on-primary: #fffaf0;
+  --sh-rail: #193b33;
+  --sh-on-rail: #fff5df;
+  --sh-accent: #b77741;
+  --sh-radius: 4px;
+  --sh-shadow: 0 4px 9px #483c2e20;
+}
+:lang(ja) {
+  --sh-font-display: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+  --sh-leading-display: 1.22;
+}
